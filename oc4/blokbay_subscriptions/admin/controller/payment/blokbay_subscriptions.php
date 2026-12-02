@@ -28,7 +28,11 @@ class BlokbaySubscriptions extends \Opencart\System\Engine\Controller {
 		$data['back'] = $this->url->link('marketplace/extension', $token . '&type=payment');
 		$data['gateway'] = $this->url->link('extension/blokbay/payment/blokbay', $token);
 
-		$data['gateway_missing'] = !is_file(DIR_EXTENSION . 'blokbay/admin/controller/payment/blokbay.php') || !$this->config->get('payment_blokbay_secret_key');
+		// Status panel and "Connect with Blokbay" of the main extension (the extras use its keys): '' when it is missing or older than 1.3.0.
+		require_once DIR_EXTENSION . 'blokbay_subscriptions/system/library/blokbay_extra_connect.php';
+
+		$data['blokbay_connect'] = (new \BlokbayExtraConnect($this->registry))->html();
+		$data['gateway_missing'] = !is_file(DIR_EXTENSION . 'blokbay/admin/controller/payment/blokbay.php') || (!$this->config->get('payment_blokbay_secret_key') && $data['blokbay_connect'] === '');
 		$data['webhook_url'] = HTTP_CATALOG . 'index.php?route=extension/blokbay/payment/blokbay.webhook';
 		$data['cron_url'] = HTTP_CATALOG . 'index.php?route=extension/blokbay_subscriptions/cron/renewals.run&key=' . (string)$this->config->get('payment_blokbay_subscriptions_cron_key');
 

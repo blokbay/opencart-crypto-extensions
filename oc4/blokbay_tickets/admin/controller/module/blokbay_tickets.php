@@ -35,7 +35,11 @@ class BlokbayTickets extends \Opencart\System\Engine\Controller {
 		$data['autocomplete'] = str_replace('&amp;', '&', $this->url->link('catalog/product.autocomplete', $token));
 		$data['back'] = $this->url->link('marketplace/extension', $token . '&type=module');
 		$data['gateway'] = $this->url->link('extension/blokbay/payment/blokbay', $token);
-		$data['gateway_missing'] = !is_file(DIR_EXTENSION . 'blokbay/admin/controller/payment/blokbay.php') || !$this->config->get('payment_blokbay_secret_key');
+		// Status panel and "Connect with Blokbay" of the main extension (the extras use its keys): '' when it is missing or older than 1.3.0.
+		require_once DIR_EXTENSION . 'blokbay_tickets/system/library/blokbay_extra_connect.php';
+
+		$data['blokbay_connect'] = (new \BlokbayExtraConnect($this->registry))->html();
+		$data['gateway_missing'] = !is_file(DIR_EXTENSION . 'blokbay/admin/controller/payment/blokbay.php') || (!$this->config->get('payment_blokbay_secret_key') && $data['blokbay_connect'] === '');
 		$data['split_off'] = $this->config->get('module_blokbay_tickets_split_state') === 'off';
 
 		$data['module_blokbay_tickets_status'] = (int)$this->config->get('module_blokbay_tickets_status');

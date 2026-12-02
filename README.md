@@ -16,6 +16,11 @@ no documents to open the account. Author: Blokbay. License: MIT. OpenCart 4.0.2.
 
 Requirement: the "Blokbay crypto payments" extension installed, with the Blokbay keys saved. The three extensions use its keys, its
 order statuses, its payments table and its webhook URL: Blokbay has one webhook URL per account, so nothing has to be added in Blokbay.
+One-click connection (1.1.0): the settings page of each extension shows the status panel and the "Connect with Blokbay" box of the
+"Blokbay crypto payments" extension (1.3.0 or later), in the language of the admin, with the wallet-only start and the help for who has no
+wallet. The extras have no keys of their own, so every button points to the routes of the main extension (state, permission check, user
+token and saving of the keys stay there); connecting from an extra or from the main extension is the same thing (same account, same keys,
+one webhook URL). After updating from 1.0.0, OpenCart keeps its compiled templates: use Refresh in Dashboard > Developer settings so the new box shows. With an older main extension the old notice ("save your keys there first") is shown.
 Languages: English, Italian, French, German, Spanish, Portuguese, Russian, Chinese, Japanese, Hindi, Korean, Turkish, Indonesian, Arabic,
 Vietnamese, Polish.
 
@@ -57,4 +62,5 @@ Tre estensioni per OpenCart 4 che si aggiungono a "Pagamenti crypto Blokbay": ab
 rinnovo ed email con "Paga ora" a ogni scadenza, promemoria, tolleranza, sospensione, scadenza, pagina nell'account), biglietti di eventi con
 la divisione dell'incasso fino a 7 wallet nella stessa transazione (con ripiego chiaro quando non si può dividere) e riquadro "Dona in crypto"
 con importi controllati sul server. I fondi vanno direttamente nel wallet, 1% per pagamento, nessun documento. Usano chiavi, stati degli
-ordini e URL del webhook dell'estensione gateway: un solo URL per conto Blokbay.
+ordini e URL del webhook dell'estensione gateway: un solo URL per conto Blokbay. Dalla 1.1.0 la pagina delle impostazioni mostra il pannello
+Stato e "Collega con Blokbay" dell'estensione gateway (1.3.0 o successiva): i pulsanti usano le sue azioni, niente logica duplicata.

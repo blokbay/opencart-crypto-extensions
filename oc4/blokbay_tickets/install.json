@@ -1,6 +1,6 @@
 {
   "name": "Blokbay crypto tickets",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Blokbay",
   "link": "https://blokbay.com",
   "description": "Sell event tickets for crypto and split each payment between organizer, venue and partners (up to 7 wallets) in the same transaction. Funds go straight to the wallets, 1% per payment. Requires the Blokbay crypto payments extension."
