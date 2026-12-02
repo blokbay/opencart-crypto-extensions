@@ -16,6 +16,7 @@ $_['text_thanks_title'] = 'Cảm ơn bạn đã quyên góp';
 $_['text_thanks_paid'] = 'Chúng tôi đã nhận được khoản quyên góp %s của bạn. Cảm ơn bạn!';
 $_['text_thanks_pending'] = 'Khoản quyên góp %s của bạn đang được xác nhận trên blockchain. Cảm ơn bạn!';
 $_['text_expired'] = 'Thanh toán này đã hết hạn và chưa có khoản quyên góp nào được thực hiện. Bạn có thể thử lại từ hộp quyên góp.';
+$_['error_rate'] = 'Quá nhiều lần thử. Vui lòng đợi vài phút rồi thử lại.';
 $_['error_form'] = 'Biểu mẫu đã hết hạn. Vui lòng tải lại trang và thử lại.';
 $_['error_amount'] = 'Hãy chọn một số tiền.';
 $_['error_min'] = 'Số tiền quyên góp tối thiểu là %1$s.';

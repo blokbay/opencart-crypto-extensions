@@ -63,6 +63,7 @@
     "text_thanks_paid": "Otrzymaliśmy Twoją darowiznę w wysokości %s. Dziękujemy!",
     "text_thanks_pending": "Twoja darowizna w wysokości %s jest potwierdzana w blockchainie. Dziękujemy!",
     "text_expired": "Ta płatność wygasła i darowizna nie została przekazana. Możesz spróbować ponownie w bloku darowizn.",
+    "error_rate": "Zbyt wiele prób. Odczekaj kilka minut i spróbuj ponownie.",
     "error_form": "Formularz wygasł. Odśwież stronę i spróbuj ponownie.",
     "error_amount": "Wybierz kwotę.",
     "error_min": "Minimalna darowizna to %1$s.",

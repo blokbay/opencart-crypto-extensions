@@ -165,5 +165,70 @@ if (!class_exists('BlokbayDonations', false)) {
 		public static function key($donation_id, $token, $secret) {
 			return substr(hash_hmac('sha256', 'donation|' . (int)$donation_id . '|' . (string)$token, (string)$secret), 0, 32);
 		}
+
+		/** Published Cloudflare ranges: only from these addresses the CF-Connecting-IP header is trusted. */
+		const CF_RANGES = ['173.245.48.0/20', '103.21.244.0/22', '103.22.200.0/22', '103.31.4.0/22', '141.101.64.0/18', '108.162.192.0/18', '190.93.240.0/20', '188.114.96.0/20', '197.234.240.0/22', '198.41.128.0/17', '162.158.0.0/15', '104.16.0.0/13', '104.24.0.0/14', '172.64.0.0/13', '131.0.72.0/22', '2400:cb00::/32', '2606:4700::/32', '2803:f800::/32', '2405:b500::/32', '2405:8100::/32', '2a06:98c0::/29', '2c0f:f248::/32'];
+
+		public static function inRange($ip, $cidr) {
+			list($net, $bits) = explode('/', $cidr);
+			$a = @inet_pton($ip);
+			$b = @inet_pton($net);
+
+			if ($a === false || $b === false || strlen($a) !== strlen($b)) {
+				return false;
+			}
+
+			$bits = (int)$bits;
+			$bytes = intdiv($bits, 8);
+
+			if (substr($a, 0, $bytes) !== substr($b, 0, $bytes)) {
+				return false;
+			}
+
+			$rest = $bits % 8;
+
+			return $rest === 0 || ((ord($a[$bytes]) ^ ord($b[$bytes])) & (0xFF << (8 - $rest)) & 0xFF) === 0;
+		}
+
+		/**
+		 * Address of the visitor for the light limit. Behind Cloudflare (REMOTE_ADDR in its ranges) the CF-Connecting-IP header; behind a
+		 * local proxy (REMOTE_ADDR private or reserved) the last public address of X-Forwarded-For. Otherwise REMOTE_ADDR: headers sent
+		 * straight by the visitor are never trusted.
+		 *
+		 * @param array<string, mixed> $server
+		 */
+		public static function clientIp(array $server) {
+			$remote = trim((string)($server['REMOTE_ADDR'] ?? ''));
+
+			if (filter_var($remote, FILTER_VALIDATE_IP) === false) {
+				return $remote;
+			}
+
+			foreach (self::CF_RANGES as $range) {
+				if (self::inRange($remote, $range)) {
+					$cf = trim((string)($server['HTTP_CF_CONNECTING_IP'] ?? ''));
+
+					return filter_var($cf, FILTER_VALIDATE_IP) !== false ? $cf : $remote;
+				}
+			}
+
+			if (filter_var($remote, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
+				$list = array_reverse(array_map('trim', explode(',', (string)($server['HTTP_X_FORWARDED_FOR'] ?? ''))));
+
+				foreach ($list as $ip) {
+					if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false) {
+						return $ip;
+					}
+				}
+
+				$real = trim((string)($server['HTTP_X_REAL_IP'] ?? ''));
+
+				if (filter_var($real, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false) {
+					return $real;
+				}
+			}
+
+			return $remote;
+		}
 	}
 }

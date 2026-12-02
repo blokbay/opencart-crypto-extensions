@@ -92,10 +92,16 @@ class BlokbayDonations extends \Opencart\System\Engine\Controller {
 			$json['error'] = $this->language->get('error_email');
 		}
 
+		$ip = (string)\BlokbayDonations::clientIp((array)$this->request->server);
+
+		if (!$json && !$model->allowDonation($ip)) {
+			$json['error'] = $this->language->get('error_rate');
+		}
+
 		if (!$json) {
 			$amount = \BlokbayDonations::minorStr($res['amount'], $s['decimals']);
 			$name = \BlokbayDonations::cleanText($post['name'] ?? '', 80);
-			$d = $model->addDonation($module_id, $amount, $s['currency'], $res['purpose'], $name, $email, $language);
+			$d = $model->addDonation($module_id, $amount, $s['currency'], $res['purpose'], $name, $email, $language, $ip);
 			$key = \BlokbayDonations::key($d['donation_id'], $d['token'], $model->secret());
 			$back = isset($this->request->server['HTTP_REFERER']) && strpos((string)$this->request->server['HTTP_REFERER'], (string)$this->config->get('config_url')) === 0 ? (string)$this->request->server['HTTP_REFERER'] : $this->url->link('common/home', 'language=' . $language);
 

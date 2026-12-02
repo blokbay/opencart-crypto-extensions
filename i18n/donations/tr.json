@@ -63,6 +63,7 @@
     "text_thanks_paid": "%s tutarındaki bağışını aldık. Teşekkürler!",
     "text_thanks_pending": "%s tutarındaki bağışın blockchain üzerinde onaylanıyor. Teşekkürler!",
     "text_expired": "Bu ödemenin süresi doldu ve bağış yapılmadı. Bağış kutusundan tekrar deneyebilirsin.",
+    "error_rate": "Çok fazla deneme yapıldı. Lütfen birkaç dakika bekleyip tekrar deneyin.",
     "error_form": "Formun süresi doldu. Lütfen sayfayı yenileyip tekrar dene.",
     "error_amount": "Bir tutar seç.",
     "error_min": "Minimum bağış %1$s.",

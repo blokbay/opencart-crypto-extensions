@@ -16,6 +16,7 @@ $_['text_thanks_title'] = 'Gracias por tu donación';
 $_['text_thanks_paid'] = 'Hemos recibido tu donación de %s. ¡Gracias!';
 $_['text_thanks_pending'] = 'Tu donación de %s se está confirmando en la blockchain. ¡Gracias!';
 $_['text_expired'] = 'Este pago ha caducado y no se ha realizado ninguna donación. Puedes intentarlo de nuevo desde el bloque de donaciones.';
+$_['error_rate'] = 'Demasiados intentos. Espera unos minutos e inténtalo de nuevo.';
 $_['error_form'] = 'El formulario ha caducado. Recarga la página e inténtalo de nuevo.';
 $_['error_amount'] = 'Elige un importe.';
 $_['error_min'] = 'La donación mínima es de %1$s.';

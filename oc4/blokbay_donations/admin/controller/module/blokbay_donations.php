@@ -194,7 +194,9 @@ class BlokbayDonations extends \Opencart\System\Engine\Controller {
 			`tx` VARCHAR(120) NOT NULL DEFAULT '',
 			`date_added` DATETIME NOT NULL,
 			`paid_at` DATETIME NULL,
+			`ip_hash` VARCHAR(64) NOT NULL DEFAULT '',
 			PRIMARY KEY (`donation_id`),
+			KEY `ip_hash` (`ip_hash`, `date_added`),
 			KEY `payment_id` (`payment_id`),
 			KEY `status` (`status`)
 		) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");

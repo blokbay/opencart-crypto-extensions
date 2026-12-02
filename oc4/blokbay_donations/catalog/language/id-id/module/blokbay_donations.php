@@ -16,6 +16,7 @@ $_['text_thanks_title'] = 'Terima kasih atas donasimu';
 $_['text_thanks_paid'] = 'Kami telah menerima donasimu sebesar %s. Terima kasih!';
 $_['text_thanks_pending'] = 'Donasimu sebesar %s sedang dikonfirmasi di blockchain. Terima kasih!';
 $_['text_expired'] = 'Pembayaran ini sudah kedaluwarsa dan tidak ada donasi yang dilakukan. Kamu bisa mencoba lagi dari kotak donasi.';
+$_['error_rate'] = 'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.';
 $_['error_form'] = 'Formulir sudah kedaluwarsa. Muat ulang halaman dan coba lagi.';
 $_['error_amount'] = 'Pilih nominal.';
 $_['error_min'] = 'Donasi minimum adalah %1$s.';

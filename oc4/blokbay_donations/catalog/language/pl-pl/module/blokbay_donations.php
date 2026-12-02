@@ -16,6 +16,7 @@ $_['text_thanks_title'] = 'Dziękujemy za Twoją darowiznę';
 $_['text_thanks_paid'] = 'Otrzymaliśmy Twoją darowiznę w wysokości %s. Dziękujemy!';
 $_['text_thanks_pending'] = 'Twoja darowizna w wysokości %s jest potwierdzana w blockchainie. Dziękujemy!';
 $_['text_expired'] = 'Ta płatność wygasła i darowizna nie została przekazana. Możesz spróbować ponownie w bloku darowizn.';
+$_['error_rate'] = 'Zbyt wiele prób. Odczekaj kilka minut i spróbuj ponownie.';
 $_['error_form'] = 'Formularz wygasł. Odśwież stronę i spróbuj ponownie.';
 $_['error_amount'] = 'Wybierz kwotę.';
 $_['error_min'] = 'Minimalna darowizna to %1$s.';

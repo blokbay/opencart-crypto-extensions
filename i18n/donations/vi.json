@@ -63,6 +63,7 @@
     "text_thanks_paid": "Chúng tôi đã nhận được khoản quyên góp %s của bạn. Cảm ơn bạn!",
     "text_thanks_pending": "Khoản quyên góp %s của bạn đang được xác nhận trên blockchain. Cảm ơn bạn!",
     "text_expired": "Thanh toán này đã hết hạn và chưa có khoản quyên góp nào được thực hiện. Bạn có thể thử lại từ hộp quyên góp.",
+    "error_rate": "Quá nhiều lần thử. Vui lòng đợi vài phút rồi thử lại.",
     "error_form": "Biểu mẫu đã hết hạn. Vui lòng tải lại trang và thử lại.",
     "error_amount": "Hãy chọn một số tiền.",
     "error_min": "Số tiền quyên góp tối thiểu là %1$s.",

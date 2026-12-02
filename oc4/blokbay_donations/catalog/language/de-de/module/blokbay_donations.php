@@ -16,6 +16,7 @@ $_['text_thanks_title'] = 'Danke für deine Spende';
 $_['text_thanks_paid'] = 'Wir haben deine Spende von %s erhalten. Danke!';
 $_['text_thanks_pending'] = 'Deine Spende von %s wird gerade auf der Blockchain bestätigt. Danke!';
 $_['text_expired'] = 'Diese Zahlung ist abgelaufen und es wurde keine Spende getätigt. Du kannst es über die Spendenbox erneut versuchen.';
+$_['error_rate'] = 'Zu viele Versuche. Bitte warte ein paar Minuten und versuche es erneut.';
 $_['error_form'] = 'Das Formular ist abgelaufen. Bitte lade die Seite neu und versuche es erneut.';
 $_['error_amount'] = 'Wähle einen Betrag.';
 $_['error_min'] = 'Die Mindestspende beträgt %1$s.';

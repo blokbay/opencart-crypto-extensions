@@ -50,10 +50,36 @@ class BlokbayDonations extends \Opencart\System\Engine\Model {
 		return $this->db->query("SELECT * FROM `" . DB_PREFIX . "blokbay_donation` WHERE `payment_id` = '" . $this->db->escape($payment_id) . "'")->row;
 	}
 
-	public function addDonation(int $module_id, string $amount, string $currency, string $purpose, string $name, string $email, string $language): array {
+	/** Adds the ip_hash column on installations made before it existed. */
+	private function ensureIpColumn(): void {
+		if (!$this->db->query("SHOW COLUMNS FROM `" . DB_PREFIX . "blokbay_donation` LIKE 'ip_hash'")->num_rows) {
+			$this->db->query("ALTER TABLE `" . DB_PREFIX . "blokbay_donation` ADD `ip_hash` VARCHAR(64) NOT NULL DEFAULT '', ADD KEY `ip_hash` (`ip_hash`, `date_added`)");
+		}
+	}
+
+	private function ipHash(string $ip): string {
+		return hash_hmac('sha256', $ip, $this->secret());
+	}
+
+	/**
+	 * Light limit: at most 5 donations started from one address every 10 minutes. Also cleans the rows waiting for more than 24
+	 * hours: those without a payment are deleted, those with a payment are marked expired (a late payment is still recorded).
+	 */
+	public function allowDonation(string $ip): bool {
+		$this->ensureIpColumn();
+		$this->db->query("DELETE FROM `" . DB_PREFIX . "blokbay_donation` WHERE `status` = 'new' AND `date_added` < DATE_SUB(NOW(), INTERVAL 24 HOUR)");
+		$this->db->query("UPDATE `" . DB_PREFIX . "blokbay_donation` SET `status` = 'expired' WHERE `status` = 'pending' AND `date_added` < DATE_SUB(NOW(), INTERVAL 24 HOUR)");
+
+		$row = $this->db->query("SELECT COUNT(*) AS `total` FROM `" . DB_PREFIX . "blokbay_donation` WHERE `ip_hash` = '" . $this->db->escape($this->ipHash($ip)) . "' AND `date_added` >= DATE_SUB(NOW(), INTERVAL 10 MINUTE)")->row;
+
+		return (int)($row['total'] ?? 0) < 5;
+	}
+
+	public function addDonation(int $module_id, string $amount, string $currency, string $purpose, string $name, string $email, string $language, string $ip = ''): array {
+		$this->ensureIpColumn();
 		$token = bin2hex(random_bytes(12));
 
-		$this->db->query("INSERT INTO `" . DB_PREFIX . "blokbay_donation` SET `module_id` = '" . (int)$module_id . "', `amount` = '" . $this->db->escape($amount) . "', `currency` = '" . $this->db->escape($currency) . "', `purpose` = '" . $this->db->escape($purpose) . "', `name` = '" . $this->db->escape($name) . "', `email` = '" . $this->db->escape($email) . "', `language_code` = '" . $this->db->escape($language) . "', `token` = '" . $token . "', `payment_id` = '', `status` = 'new', `date_added` = NOW()");
+		$this->db->query("INSERT INTO `" . DB_PREFIX . "blokbay_donation` SET `module_id` = '" . (int)$module_id . "', `amount` = '" . $this->db->escape($amount) . "', `currency` = '" . $this->db->escape($currency) . "', `purpose` = '" . $this->db->escape($purpose) . "', `name` = '" . $this->db->escape($name) . "', `email` = '" . $this->db->escape($email) . "', `language_code` = '" . $this->db->escape($language) . "', `token` = '" . $token . "', `payment_id` = '', `status` = 'new', `date_added` = NOW(), `ip_hash` = '" . $this->db->escape($this->ipHash($ip)) . "'");
 
 		return ['donation_id' => (int)$this->db->getLastId(), 'token' => $token];
 	}

@@ -63,6 +63,7 @@
     "text_thanks_paid": "Recebemos a sua doação de %s. Obrigado!",
     "text_thanks_pending": "A sua doação de %s está sendo confirmada na blockchain. Obrigado!",
     "text_expired": "Este pagamento expirou e nenhuma doação foi feita. Você pode tentar de novo pelo bloco de doações.",
+    "error_rate": "Muitas tentativas. Aguarde alguns minutos e tente novamente.",
     "error_form": "O formulário expirou. Recarregue a página e tente de novo.",
     "error_amount": "Escolha um valor.",
     "error_min": "A doação mínima é de %1$s.",

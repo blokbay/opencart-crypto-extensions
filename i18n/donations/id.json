@@ -63,6 +63,7 @@
     "text_thanks_paid": "Kami telah menerima donasimu sebesar %s. Terima kasih!",
     "text_thanks_pending": "Donasimu sebesar %s sedang dikonfirmasi di blockchain. Terima kasih!",
     "text_expired": "Pembayaran ini sudah kedaluwarsa dan tidak ada donasi yang dilakukan. Kamu bisa mencoba lagi dari kotak donasi.",
+    "error_rate": "Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.",
     "error_form": "Formulir sudah kedaluwarsa. Muat ulang halaman dan coba lagi.",
     "error_amount": "Pilih nominal.",
     "error_min": "Donasi minimum adalah %1$s.",

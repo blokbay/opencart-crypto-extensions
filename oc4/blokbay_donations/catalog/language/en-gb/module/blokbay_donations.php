@@ -16,6 +16,7 @@ $_['text_thanks_title'] = 'Thank you for your donation';
 $_['text_thanks_paid'] = 'We have received your donation of %s. Thank you!';
 $_['text_thanks_pending'] = 'Your donation of %s is being confirmed on the blockchain. Thank you!';
 $_['text_expired'] = 'This payment has expired and no donation was made. You can try again from the donation box.';
+$_['error_rate'] = 'Too many attempts. Please wait a few minutes and try again.';
 $_['error_form'] = 'The form has expired. Please reload the page and try again.';
 $_['error_amount'] = 'Choose an amount.';
 $_['error_min'] = 'The minimum donation is %1$s.';

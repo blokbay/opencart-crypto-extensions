@@ -16,6 +16,7 @@ $_['text_thanks_title'] = '感谢你的捐款';
 $_['text_thanks_paid'] = '我们已收到你 %s 的捐款。谢谢！';
 $_['text_thanks_pending'] = '你 %s 的捐款正在区块链上确认。谢谢！';
 $_['text_expired'] = '此付款已过期，未完成任何捐款。你可以通过捐款模块重试。';
+$_['error_rate'] = '尝试次数过多。请等几分钟后再试。';
 $_['error_form'] = '表单已过期。请刷新页面后重试。';
 $_['error_amount'] = '请选择金额。';
 $_['error_min'] = '最低捐款金额为 %1$s。';

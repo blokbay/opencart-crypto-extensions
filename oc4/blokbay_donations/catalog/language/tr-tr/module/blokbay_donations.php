@@ -16,6 +16,7 @@ $_['text_thanks_title'] = 'Bağışın için teşekkürler';
 $_['text_thanks_paid'] = '%s tutarındaki bağışını aldık. Teşekkürler!';
 $_['text_thanks_pending'] = '%s tutarındaki bağışın blockchain üzerinde onaylanıyor. Teşekkürler!';
 $_['text_expired'] = 'Bu ödemenin süresi doldu ve bağış yapılmadı. Bağış kutusundan tekrar deneyebilirsin.';
+$_['error_rate'] = 'Çok fazla deneme yapıldı. Lütfen birkaç dakika bekleyip tekrar deneyin.';
 $_['error_form'] = 'Formun süresi doldu. Lütfen sayfayı yenileyip tekrar dene.';
 $_['error_amount'] = 'Bir tutar seç.';
 $_['error_min'] = 'Minimum bağış %1$s.';
