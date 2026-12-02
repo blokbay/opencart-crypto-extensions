@@ -1,5 +1,7 @@
 # Blokbay for OpenCart 4: subscriptions, tickets and donations in crypto
 
+> **Decentralized crypto payment gateway** by [Blokbay](https://blokbay.com/crypto-payment-gateway): non-custodial, each payment is settled on the blockchain and goes straight to your own wallet, never to a Blokbay wallet. The 1% fee is withheld in the same transaction.
+
 **All Blokbay crypto payment plugins and guides: https://blokbay.com/crypto-payment-gateway#plugins**
 
 Three extensions that add to the "Blokbay crypto payments" extension (plugins/opencart). Funds go straight to the wallet of the store
