@@ -1,0 +1,7 @@
+{
+  "name": "Blokbay crypto subscriptions",
+  "version": "1.0.0",
+  "author": "Blokbay",
+  "link": "https://blokbay.com",
+  "description": "Subscriptions paid in crypto (USDT, USDC and more) on the OpenCart subscription plans: renewal orders with a Pay now link, reminders, grace period, suspension. Funds go straight to your own wallet, 1% per payment. Requires the Blokbay crypto payments extension."
+}

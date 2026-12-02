@@ -1,0 +1,54 @@
+{{ header }}
+<div id="blokbay-subscriptions" class="container">
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+      <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ul>
+  {% if success %}<div class="alert alert-success alert-dismissible"><i class="fa-solid fa-circle-check"></i> {{ success }}</div>{% endif %}
+  <div class="row">{{ column_left }}
+    <div id="content" class="col">{{ content_top }}
+      <h1>{{ heading_title }}</h1>
+      <p>{{ text_intro }}</p>
+      {% if subscriptions %}
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover">
+            <thead>
+              <tr>
+                <td class="text-start">{{ column_product }}</td>
+                <td class="text-end">{{ column_amount }}</td>
+                <td class="text-start">{{ column_status }}</td>
+                <td class="text-start">{{ column_next }}</td>
+                <td class="text-end"></td>
+              </tr>
+            </thead>
+            <tbody>
+              {% for s in subscriptions %}
+                <tr class="blokbay-sub" data-sub="{{ s.sub_id }}" data-status="{{ s.status_code }}">
+                  <td class="text-start">#{{ s.sub_id }} {{ s.name }}</td>
+                  <td class="text-end">{{ s.amount }}<br/><small>{{ s.period }}</small></td>
+                  <td class="text-start">{{ s.status }}</td>
+                  <td class="text-start">{{ s.next }}</td>
+                  <td class="text-end">
+                    {% if s.pay %}<a href="{{ s.pay }}" class="btn btn-primary btn-sm blokbay-pay">{{ button_pay_now }}</a>{% endif %}
+                    {% if s.can_cancel %}
+                      <form method="post" action="{{ cancel }}" class="d-inline blokbay-cancel" onsubmit="return confirm('{{ text_confirm_cancel|e('js') }}');">
+                        <input type="hidden" name="sub_id" value="{{ s.sub_id }}"/>
+                        <input type="hidden" name="token" value="{{ token }}"/>
+                        <button type="submit" class="btn btn-outline-danger btn-sm">{{ button_cancel }}</button>
+                      </form>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p>{{ text_empty }}</p>
+      {% endif %}
+      <div class="text-end"><a href="{{ continue }}" class="btn btn-primary">{{ button_continue }}</a></div>
+      {{ content_bottom }}</div>
+    {{ column_right }}</div>
+</div>
+{{ footer }}

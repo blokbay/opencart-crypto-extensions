@@ -1,0 +1,188 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <button type="submit" form="form-module" data-bs-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa-solid fa-save"></i></button>
+        <a href="{{ back }}" data-bs-toggle="tooltip" title="{{ button_back }}" class="btn btn-light"><i class="fa-solid fa-reply"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div class="alert alert-info"><i class="fa-solid fa-circle-info"></i> {{ text_intro }}</div>
+    {% if gateway_missing %}<div class="alert alert-warning" id="blokbay-gateway-missing"><i class="fa-solid fa-triangle-exclamation"></i> {{ text_gateway_missing }} <a href="{{ gateway }}">{{ text_gateway_link }}</a></div>{% endif %}
+    {% if split_off %}<div class="alert alert-warning" id="blokbay-split-off"><i class="fa-solid fa-triangle-exclamation"></i> {{ text_split_off }}</div>{% endif %}
+    <ul class="nav nav-tabs">
+      <li class="nav-item"><a href="#tab-events" data-bs-toggle="tab" class="nav-link active">{{ tab_events }}</a></li>
+      <li class="nav-item"><a href="#tab-summary" data-bs-toggle="tab" class="nav-link">{{ tab_summary }}</a></li>
+      <li class="nav-item"><a href="#tab-settings" data-bs-toggle="tab" class="nav-link">{{ tab_settings }}</a></li>
+    </ul>
+    <div class="tab-content">
+      <div id="tab-events" class="tab-pane active">
+        <div class="card mb-3">
+          <div class="card-header"><i class="fa-solid fa-ticket"></i> <span id="event-form-title">{{ text_add_event }}</span></div>
+          <div class="card-body">
+            <form id="form-event" autocomplete="off">
+              <input type="hidden" name="event_id" value="0"/>
+              <div id="event-alert"></div>
+              <div class="row mb-3 required">
+                <label for="input-product" class="col-sm-2 col-form-label">{{ entry_product }}</label>
+                <div class="col-sm-10">
+                  <input type="text" id="input-product" class="form-control" placeholder="{{ entry_product }}" list="blokbay-products"/>
+                  <datalist id="blokbay-products"></datalist>
+                  <input type="hidden" name="product_id" value=""/>
+                  <div class="invalid-feedback" id="error-product"></div>
+                  <div class="form-text">{{ help_product }}</div>
+                </div>
+              </div>
+              <div class="row mb-3">
+                <label for="input-event-name" class="col-sm-2 col-form-label">{{ entry_event_name }}</label>
+                <div class="col-sm-10"><input type="text" name="name" id="input-event-name" class="form-control" maxlength="80"/><div class="form-text">{{ help_event_name }}</div></div>
+              </div>
+              <div class="row mb-3">
+                <label class="col-sm-2 col-form-label">{{ entry_organizer }}</label>
+                <div class="col-sm-4"><input type="text" name="organizer_name" class="form-control" placeholder="{{ entry_name }}" maxlength="80"/></div>
+                <div class="col-sm-6"><input type="text" name="organizer_wallet" class="form-control" placeholder="0x... ({{ text_main_wallet }})"/><div class="invalid-feedback" id="error-row-0"></div></div>
+                <div class="col-sm-10 offset-sm-2 form-text">{{ help_organizer }}</div>
+              </div>
+              <table class="table table-bordered" id="partners">
+                <thead><tr><td>{{ entry_partner }}</td><td>{{ entry_wallet }}</td><td style="width:140px">{{ entry_share }}</td></tr></thead>
+                <tbody>
+                  {% for i in 1..max_partners %}
+                    <tr>
+                      <td><input type="text" name="partners[{{ i }}][name]" class="form-control" placeholder="{{ entry_name }}" maxlength="80"/></td>
+                      <td><input type="text" name="partners[{{ i }}][wallet]" class="form-control" placeholder="0x..."/><div class="invalid-feedback" id="error-row-{{ i }}"></div></td>
+                      <td><div class="input-group"><input type="text" name="partners[{{ i }}][share]" class="form-control"/><span class="input-group-text">%</span></div></td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+              <div class="form-text mb-3">{{ help_partners }}</div>
+              <button type="button" id="button-save-event" class="btn btn-primary">{{ button_save_event }}</button>
+              <button type="button" id="button-new-event" class="btn btn-light">{{ button_new_event }}</button>
+            </form>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><i class="fa-solid fa-list"></i> {{ text_events }}</div>
+          <div class="card-body">
+            {% if events %}
+              <table class="table table-bordered" id="blokbay-events">
+                <thead><tr><td>{{ entry_product }}</td><td>{{ entry_organizer }}</td><td>{{ entry_partner }}</td><td></td></tr></thead>
+                <tbody>
+                  {% for e in events %}
+                    <tr data-event="{{ e.event_id }}">
+                      <td>{{ e.name ?: e.product_name }}<br/><small>{{ e.product_name }} (ID {{ e.product_id }})</small></td>
+                      <td>{{ e.organizer_name ?: text_main_wallet }} {{ e.organizer_share }}%<br/><small>{{ e.organizer_wallet ?: text_main_wallet }}</small></td>
+                      <td>{% for p in e.partners %}{{ p.name }} {{ p.share }}% <small>{{ p.wallet }}</small><br/>{% endfor %}</td>
+                      <td class="text-end text-nowrap">
+                        <button type="button" class="btn btn-primary btn-sm blokbay-edit" data-json="{{ e.json|e('html_attr') }}"><i class="fa-solid fa-pencil"></i></button>
+                        <button type="button" class="btn btn-danger btn-sm blokbay-delete" data-event="{{ e.event_id }}"><i class="fa-solid fa-trash"></i></button>
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            {% else %}
+              <p>{{ text_no_events }}</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      <div id="tab-summary" class="tab-pane">
+        <div class="card"><div class="card-body">
+          <p>{{ text_summary }}</p>
+          {% if summary %}
+            <table class="table table-bordered" id="blokbay-summary">
+              <thead><tr><td>{{ column_event }}</td><td class="text-end">{{ column_orders }}</td><td class="text-end">{{ column_tickets }}</td><td class="text-end">{{ column_gross }}</td><td>{{ column_parts }}</td><td class="text-end">{{ column_split }}</td></tr></thead>
+              <tbody>
+                {% for s in summary %}
+                  <tr>
+                    <td>{{ s.name }}</td><td class="text-end">{{ s.orders }}</td><td class="text-end">{{ s.qty }}</td><td class="text-end">{{ s.gross }}</td>
+                    <td>{% for p in s.parts %}{{ p.name }} <small>{{ p.wallet }}</small>: {{ p.net }}<br/>{% endfor %}</td>
+                    <td class="text-end">{{ s.split }} / {{ s.manual }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          {% else %}
+            <p>{{ text_no_results }}</p>
+          {% endif %}
+        </div></div>
+      </div>
+      <div id="tab-settings" class="tab-pane">
+        <div class="card"><div class="card-body">
+          <form id="form-module" action="{{ save }}" method="post" data-oc-toggle="ajax">
+            <div class="row mb-3">
+              <label for="input-main-wallet" class="col-sm-2 col-form-label">{{ entry_main_wallet }}</label>
+              <div class="col-sm-10">
+                <input type="text" name="module_blokbay_tickets_main_wallet" value="{{ module_blokbay_tickets_main_wallet }}" placeholder="0x..." id="input-main-wallet" class="form-control"/>
+                <div id="error-main-wallet" class="invalid-feedback"></div>
+                <div class="form-text">{{ help_main_wallet }}</div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <label for="input-main-name" class="col-sm-2 col-form-label">{{ entry_main_name }}</label>
+              <div class="col-sm-10"><input type="text" name="module_blokbay_tickets_main_name" value="{{ module_blokbay_tickets_main_name }}" id="input-main-name" class="form-control" maxlength="80"/></div>
+            </div>
+            <div class="row mb-3">
+              <label for="input-status" class="col-sm-2 col-form-label">{{ entry_status }}</label>
+              <div class="col-sm-10">
+                <div class="form-check form-switch form-switch-lg">
+                  <input type="hidden" name="module_blokbay_tickets_status" value="0"/>
+                  <input type="checkbox" name="module_blokbay_tickets_status" value="1" id="input-status" class="form-check-input"{% if module_blokbay_tickets_status %} checked{% endif %}/>
+                </div>
+                <div class="form-text">{{ help_status }}</div>
+              </div>
+            </div>
+          </form>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript"><!--
+var bbForm = $('#form-event');
+$('#input-product').on('input', function() {
+    var v = $(this).val(), opt = $('#blokbay-products option').filter(function() { return this.value === v; });
+    bbForm.find('[name="product_id"]').val(opt.length ? opt.data('id') : '');
+    if (opt.length || v.length < 1) return;
+    $.getJSON('{{ autocomplete }}&filter_name=' + encodeURIComponent(v), function(json) {
+        $('#blokbay-products').empty();
+        $.each(json, function(i, p) { $('#blokbay-products').append($('<option/>').attr('value', $('<div/>').html(p.name).text()).data('id', p.product_id)); });
+    });
+});
+function bbReset() {
+    bbForm[0].reset(); bbForm.find('[name="event_id"]').val('0'); bbForm.find('[name="product_id"]').val('');
+    bbForm.find('.is-invalid').removeClass('is-invalid'); $('#event-alert').empty(); $('#event-form-title').text('{{ text_add_event|e('js') }}');
+}
+$('#button-new-event').on('click', bbReset);
+$('.blokbay-edit').on('click', function() {
+    var e = $(this).data('json'); bbReset();
+    bbForm.find('[name="event_id"]').val(e.event_id); bbForm.find('[name="product_id"]').val(e.product_id); $('#input-product').val(e.product_name);
+    bbForm.find('[name="name"]').val(e.name); bbForm.find('[name="organizer_name"]').val(e.organizer_name); bbForm.find('[name="organizer_wallet"]').val(e.organizer_wallet);
+    $.each(e.partners, function(i, p) { var n = i + 1; bbForm.find('[name="partners[' + n + '][name]"]').val(p.name); bbForm.find('[name="partners[' + n + '][wallet]"]').val(p.wallet); bbForm.find('[name="partners[' + n + '][share]"]').val(p.share); });
+    $('#event-form-title').text('{{ text_edit_event|e('js') }}'); window.scrollTo(0, 0);
+});
+$('#button-save-event').on('click', function() {
+    bbForm.find('.is-invalid').removeClass('is-invalid'); $('#event-alert').empty();
+    $.post('{{ save_event }}', bbForm.serialize(), function(json) {
+        if (json.error) {
+            $.each(json.error, function(k, v) {
+                if (k === 'warning') { $('#event-alert').html('<div class="alert alert-danger">' + v + '</div>'); return; }
+                $('#error-' + k).text(v).prev('input').addClass('is-invalid'); $('#error-' + k).addClass('d-block');
+            });
+        } else { location.reload(); }
+    }, 'json');
+});
+$('.blokbay-delete').on('click', function() {
+    if (!confirm('{{ text_confirm|e('js') }}')) return;
+    $.post('{{ delete_event }}', {event_id: $(this).data('event')}, function() { location.reload(); }, 'json');
+});
+//--></script>
+{{ footer }}

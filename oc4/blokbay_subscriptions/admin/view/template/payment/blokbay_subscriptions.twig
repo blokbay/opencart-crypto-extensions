@@ -1,0 +1,127 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <button type="submit" form="form-payment" data-bs-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa-solid fa-save"></i></button>
+        <a href="{{ back }}" data-bs-toggle="tooltip" title="{{ button_back }}" class="btn btn-light"><i class="fa-solid fa-reply"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div class="alert alert-info"><i class="fa-solid fa-circle-info"></i> {{ text_intro }}</div>
+    {% if gateway_missing %}<div class="alert alert-warning" id="blokbay-gateway-missing"><i class="fa-solid fa-triangle-exclamation"></i> {{ text_gateway_missing }} <a href="{{ gateway }}">{{ text_gateway_link }}</a></div>{% endif %}
+    <div class="card mb-3">
+      <div class="card-header"><i class="fa-solid fa-pencil"></i> {{ text_edit }}</div>
+      <div class="card-body">
+        <form id="form-payment" action="{{ save }}" method="post" data-oc-toggle="ajax">
+          <div class="row mb-3">
+            <label class="col-sm-2 col-form-label">{{ entry_webhook }}</label>
+            <div class="col-sm-10">
+              <input type="text" readonly value="{{ webhook_url }}" class="form-control" id="input-webhook-url"/>
+              <div class="form-text">{{ help_webhook }}</div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-invoice-days" class="col-sm-2 col-form-label">{{ entry_invoice_days }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="payment_blokbay_subscriptions_invoice_days" value="{{ payment_blokbay_subscriptions_invoice_days }}" id="input-invoice-days" class="form-control"/>
+              <div id="error-invoice-days" class="invalid-feedback"></div>
+              <div class="form-text">{{ help_invoice_days }}</div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-reminder-days" class="col-sm-2 col-form-label">{{ entry_reminder_days }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="payment_blokbay_subscriptions_reminder_days" value="{{ payment_blokbay_subscriptions_reminder_days }}" id="input-reminder-days" class="form-control"/>
+              <div id="error-reminder-days" class="invalid-feedback"></div>
+              <div class="form-text">{{ help_reminder_days }}</div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-grace-days" class="col-sm-2 col-form-label">{{ entry_grace_days }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="payment_blokbay_subscriptions_grace_days" value="{{ payment_blokbay_subscriptions_grace_days }}" id="input-grace-days" class="form-control"/>
+              <div id="error-grace-days" class="invalid-feedback"></div>
+              <div class="form-text">{{ help_grace_days }}</div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-expire-days" class="col-sm-2 col-form-label">{{ entry_expire_days }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="payment_blokbay_subscriptions_expire_days" value="{{ payment_blokbay_subscriptions_expire_days }}" id="input-expire-days" class="form-control"/>
+              <div id="error-expire-days" class="invalid-feedback"></div>
+              <div class="form-text">{{ help_expire_days }}</div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label class="col-sm-2 col-form-label">{{ entry_cron }}</label>
+            <div class="col-sm-10">
+              <input type="text" readonly value="{{ cron_url }}" class="form-control" id="input-cron-url"/>
+              <div class="form-text">{{ help_cron }}</div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-status" class="col-sm-2 col-form-label">{{ entry_status }}</label>
+            <div class="col-sm-10">
+              <div class="form-check form-switch form-switch-lg">
+                <input type="hidden" name="payment_blokbay_subscriptions_status" value="0"/>
+                <input type="checkbox" name="payment_blokbay_subscriptions_status" value="1" id="input-status" class="form-check-input"{% if payment_blokbay_subscriptions_status %} checked{% endif %}/>
+              </div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-sort-order" class="col-sm-2 col-form-label">{{ entry_sort_order }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="payment_blokbay_subscriptions_sort_order" value="{{ payment_blokbay_subscriptions_sort_order }}" id="input-sort-order" class="form-control"/>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><i class="fa-solid fa-list"></i> {{ text_list }}</div>
+      <div class="card-body">
+        {% if subscriptions %}
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover" id="blokbay-subscriptions-list">
+              <thead>
+                <tr>
+                  <td>#</td><td>{{ column_customer }}</td><td>{{ column_product }}</td><td class="text-end">{{ column_amount }}</td>
+                  <td>{{ column_status }}</td><td>{{ column_next }}</td><td>{{ column_orders }}</td><td></td>
+                </tr>
+              </thead>
+              <tbody>
+                {% for s in subscriptions %}
+                  <tr data-sub="{{ s.sub_id }}" data-status="{{ s.code }}">
+                    <td>{{ s.sub_id }}</td><td>{{ s.customer }}</td><td>{{ s.name }}</td><td class="text-end">{{ s.amount }}</td>
+                    <td>{{ s.status }}</td><td>{{ s.next }}</td>
+                    <td><a href="{{ s.order }}">#{{ s.order_id }}</a>{% if s.renewal %} / <a href="{{ s.renewal }}">#{{ s.renewal_id }}</a>{% endif %} ({{ s.payments }})</td>
+                    <td class="text-end">{% if s.can_cancel %}<button type="button" class="btn btn-outline-danger btn-sm blokbay-cancel" data-sub="{{ s.sub_id }}">{{ button_cancel_sub }}</button>{% endif %}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p>{{ text_no_results }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript"><!--
+$('.blokbay-cancel').on('click', function() {
+    if (!confirm('{{ text_confirm|e('js') }}')) return;
+    var b = this;
+    $.post('{{ cancel_action|replace({'&amp;': '&'}) }}', {sub_id: $(b).data('sub')}, function(json) {
+        if (json['error']) { alert(json['error']); } else { location.reload(); }
+    }, 'json');
+});
+//--></script>
+{{ footer }}

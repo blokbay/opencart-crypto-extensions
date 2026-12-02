@@ -1,0 +1,7 @@
+{
+  "name": "Blokbay crypto donations",
+  "version": "1.0.0",
+  "author": "Blokbay",
+  "link": "https://blokbay.com",
+  "description": "A Donate in crypto box for any page: suggested amounts, amount chosen by the donor with minimum and maximum, purpose. Donations go straight to your own wallet, 1% per payment, no documents. Requires the Blokbay crypto payments extension."
+}

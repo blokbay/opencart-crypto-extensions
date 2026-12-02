@@ -1,0 +1,103 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <button type="submit" form="form-module" data-bs-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa-solid fa-save"></i></button>
+        <a href="{{ back }}" data-bs-toggle="tooltip" title="{{ button_back }}" class="btn btn-light"><i class="fa-solid fa-reply"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div class="alert alert-info"><i class="fa-solid fa-circle-info"></i> {{ text_intro }} <a href="{{ layouts }}">{{ text_layouts }}</a></div>
+    {% if gateway_missing %}<div class="alert alert-warning" id="blokbay-gateway-missing"><i class="fa-solid fa-triangle-exclamation"></i> {{ text_gateway_missing }} <a href="{{ gateway }}">{{ text_gateway_link }}</a></div>{% endif %}
+    <div class="card mb-3">
+      <div class="card-header"><i class="fa-solid fa-pencil"></i> {{ text_edit }}</div>
+      <div class="card-body">
+        <form id="form-module" action="{{ save }}" method="post" data-oc-toggle="ajax">
+          <input type="hidden" name="module_id" value="{{ module_id }}" id="input-module-id"/>
+          <div class="row mb-3 required">
+            <label for="input-name" class="col-sm-2 col-form-label">{{ entry_module_name }}</label>
+            <div class="col-sm-10"><input type="text" name="name" value="{{ name }}" id="input-name" class="form-control"/><div id="error-name" class="invalid-feedback"></div></div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-title" class="col-sm-2 col-form-label">{{ entry_title }}</label>
+            <div class="col-sm-10"><input type="text" name="title" value="{{ title }}" id="input-title" class="form-control" placeholder="{{ heading_donate }}"/></div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-text" class="col-sm-2 col-form-label">{{ entry_text }}</label>
+            <div class="col-sm-10"><textarea name="text" id="input-text" class="form-control" rows="2">{{ text }}</textarea></div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-currency" class="col-sm-2 col-form-label">{{ entry_currency }}</label>
+            <div class="col-sm-10">
+              <select name="currency" id="input-currency" class="form-select">{% for c in currencies %}<option value="{{ c }}"{% if c == currency %} selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+              <div id="error-currency" class="invalid-feedback"></div>
+              <div class="form-text">{{ help_currency }}</div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-presets" class="col-sm-2 col-form-label">{{ entry_presets }}</label>
+            <div class="col-sm-10"><input type="text" name="presets" value="{{ presets }}" id="input-presets" class="form-control"/><div id="error-presets" class="invalid-feedback"></div><div class="form-text">{{ help_presets }}</div></div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-custom" class="col-sm-2 col-form-label">{{ entry_custom_allowed }}</label>
+            <div class="col-sm-10"><div class="form-check form-switch form-switch-lg"><input type="hidden" name="custom" value="0"/><input type="checkbox" name="custom" value="1" id="input-custom" class="form-check-input"{% if custom %} checked{% endif %}/></div></div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-min" class="col-sm-2 col-form-label">{{ entry_min }}</label>
+            <div class="col-sm-4"><input type="text" name="min" value="{{ min }}" id="input-min" class="form-control"/><div id="error-min" class="invalid-feedback"></div></div>
+            <label for="input-max" class="col-sm-2 col-form-label">{{ entry_max }}</label>
+            <div class="col-sm-4"><input type="text" name="max" value="{{ max }}" id="input-max" class="form-control"/><div id="error-max" class="invalid-feedback"></div></div>
+            <div class="col-sm-10 offset-sm-2 form-text">{{ help_limits }}</div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-purposes" class="col-sm-2 col-form-label">{{ entry_purposes }}</label>
+            <div class="col-sm-10"><textarea name="purposes" id="input-purposes" class="form-control" rows="3">{{ purposes }}</textarea><div class="form-text">{{ help_purposes }}</div></div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-purpose-free" class="col-sm-2 col-form-label">{{ entry_purpose_free }}</label>
+            <div class="col-sm-10"><div class="form-check form-switch form-switch-lg"><input type="hidden" name="purpose_free" value="0"/><input type="checkbox" name="purpose_free" value="1" id="input-purpose-free" class="form-check-input"{% if purpose_free %} checked{% endif %}/></div></div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-status" class="col-sm-2 col-form-label">{{ entry_status }}</label>
+            <div class="col-sm-10"><div class="form-check form-switch form-switch-lg"><input type="hidden" name="status" value="0"/><input type="checkbox" name="status" value="1" id="input-status" class="form-check-input"{% if status %} checked{% endif %}/></div></div>
+          </div>
+          <div class="row mb-3">
+            <label class="col-sm-2 col-form-label">{{ entry_webhook }}</label>
+            <div class="col-sm-10"><input type="text" readonly value="{{ webhook_url }}" class="form-control"/><div class="form-text">{{ help_webhook }}</div></div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><i class="fa-solid fa-hand-holding-heart"></i> {{ text_donations }}</div>
+      <div class="card-body">
+        {% for t in totals %}<p class="blokbay-total"><strong>{{ t }}</strong></p>{% endfor %}
+        {% if donations %}
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover" id="blokbay-donations-list">
+              <thead><tr><td>#</td><td>{{ column_date }}</td><td class="text-end">{{ column_amount }}</td><td>{{ column_purpose }}</td><td>{{ column_donor }}</td><td>{{ column_status }}</td><td>{{ column_payment }}</td></tr></thead>
+              <tbody>
+                {% for d in donations %}
+                  <tr data-donation="{{ d.donation_id }}" data-status="{{ d.code }}">
+                    <td>{{ d.donation_id }}</td><td>{{ d.date }}</td><td class="text-end">{{ d.amount }}</td><td>{{ d.purpose }}</td>
+                    <td>{{ d.name }}{% if d.email %}<br/><small>{{ d.email }}</small>{% endif %}</td><td>{{ d.status }}</td><td><small>{{ d.payment_id }} {{ d.paid }}</small></td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p>{{ text_no_results }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{{ footer }}

@@ -1,0 +1,60 @@
+<div class="card mb-3 blokbay-donate" id="blokbay-donate-{{ module_id }}">
+  <div class="card-header">{{ title }}</div>
+  <div class="card-body">
+    <p>{{ text }}</p>
+    <form method="post" action="{{ action }}" class="blokbay-donate-form">
+      <input type="hidden" name="module_id" value="{{ module_id }}"/>
+      <input type="hidden" name="token" value="{{ token }}"/>
+      <div class="mb-2"><strong>{{ entry_amount }}</strong> ({{ currency }})</div>
+      <div class="mb-2">
+        {% for p in presets %}
+          <input type="radio" class="btn-check" name="amount" id="bbd-{{ module_id }}-{{ loop.index }}" value="{{ p.value }}" autocomplete="off"{% if loop.first %} checked{% endif %}/>
+          <label class="btn btn-outline-primary mb-1" for="bbd-{{ module_id }}-{{ loop.index }}">{{ p.label }}</label>
+        {% endfor %}
+        {% if custom %}
+          <input type="radio" class="btn-check" name="amount" id="bbd-{{ module_id }}-custom" value="custom" autocomplete="off"{% if not presets %} checked{% endif %}/>
+          <label class="btn btn-outline-primary mb-1" for="bbd-{{ module_id }}-custom">{{ entry_custom }}</label>
+        {% endif %}
+      </div>
+      {% if custom %}
+        <div class="mb-2">
+          <input type="number" name="custom_amount" min="{{ min }}" max="{{ max }}" step="{{ step }}" class="form-control" placeholder="{{ entry_custom }}" inputmode="decimal"/>
+          <div class="form-text">{{ range }}</div>
+        </div>
+      {% endif %}
+      {% if purposes or purpose_free %}
+        <div class="mb-2">
+          <label class="form-label">{{ entry_purpose }}</label>
+          {% if purposes and not purpose_free %}
+            <select name="purpose" class="form-select">{% for p in purposes %}<option value="{{ p }}">{{ p }}</option>{% endfor %}</select>
+          {% else %}
+            <input type="text" name="purpose" class="form-control" maxlength="80" list="bbd-purposes-{{ module_id }}"/>
+            {% if purposes %}<datalist id="bbd-purposes-{{ module_id }}">{% for p in purposes %}<option value="{{ p }}"></option>{% endfor %}</datalist>{% endif %}
+          {% endif %}
+        </div>
+      {% endif %}
+      <div class="row g-2 mb-2">
+        <div class="col-sm-6"><input type="text" name="name" class="form-control" maxlength="80" placeholder="{{ entry_name }}"/></div>
+        <div class="col-sm-6"><input type="email" name="email" class="form-control" maxlength="96" placeholder="{{ entry_email }}"/></div>
+      </div>
+      <div class="blokbay-donate-alert"></div>
+      <button type="submit" class="btn btn-primary">{{ button_donate }}</button>
+      <div class="form-text mt-2">{{ text_note }}</div>
+    </form>
+  </div>
+</div>
+<script type="text/javascript"><!--
+$('#blokbay-donate-{{ module_id }} form').on('submit', function(e) {
+    e.preventDefault();
+    var f = $(this), b = f.find('button[type="submit"]');
+    $.ajax({url: f.attr('action'), type: 'post', data: f.serialize(), dataType: 'json', headers: {'X-Requested-With': 'XMLHttpRequest'},
+        beforeSend: function() { b.prop('disabled', true); },
+        complete: function() { b.prop('disabled', false); },
+        success: function(json) {
+            f.find('.blokbay-donate-alert').empty();
+            if (json['error']) { f.find('.blokbay-donate-alert').html('<div class="alert alert-danger">' + $('<div/>').text(json['error']).html() + '</div>'); }
+            if (json['redirect']) { location = json['redirect']; }
+        }
+    });
+});
+//--></script>
