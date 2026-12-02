@@ -50,6 +50,16 @@ Vietnamese, Polish.
 - Amounts are checked on the server against the settings of the box: a value changed in the browser is refused.
 - Thank-you page after the payment, list of the donations and totals in the settings.
 
+## Test mode
+
+In the Blokbay dashboard ([Payments on your site](https://blokbay.com/dashboard/gateway)) turn on Test mode. It is off by default and turns off on its own after 24 hours. While it is on, the payments your site creates are test payments: the payment page says TEST, shows no address or QR code and has a "Simulate payment" button, which sends your site the usual payment.paid webhook with "test": true. No money moves and no fee is charged.
+
+Warning: while test mode is on, real orders and donations on your site can also be marked as paid without any payment. Turn it off before you go back to real sales.
+
+Ticket orders split between several wallets are not covered by test mode: they are always real payments.
+
+A real payment of 1 USD with USDC on Polygon or Base also stays available, for a few cents of network fee.
+
 ## Build and tests (repository)
 - `node plugins/opencart-extra/tools/build.mjs`: language files from `i18n/<extension>/<lang>.json` and zips in `dist/`.
 - `node --test test/ocx-opencart-extra.test.js` (unit checks in `test/ocx-opencart-extra-unit.php`).
